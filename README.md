@@ -2,9 +2,9 @@
 
 **Autor:** Adrián López Río
 
-API REST de una tienda online hecha en Python con FastAPI en la Práctica 2 de Arquitectura del Software. Gestiona usuarios (clientes y administradores), productos (genéricos, electrónicos y de ropa) y pedidos con control de stock. Incluye un cliente de consola que consume la API con `requests` y un panel web en HTML y JavaScript.
+API REST de una tienda online hecha en Python con FastAPI. Gestiona usuarios (clientes y administradores), productos (genéricos, electrónicos y de ropa) y pedidos con control de stock. Incluye un cliente de consola que consume la API con `requests` y un panel web en HTML y JavaScript.
 
-En este repositorio se gestiona el proyecto con Git y GitHub (Práctica 3.1) y se conteneriza la aplicación con Docker (Práctica 3.2).
+En este repositorio se gestiona el proyecto con Git y GitHub y se conteneriza la aplicación con Docker.
 
 [![CI Docker](https://github.com/adriaanlopz/adrian-lopez-devops-practica/actions/workflows/docker.yml/badge.svg)](https://github.com/adriaanlopz/adrian-lopez-devops-practica/actions/workflows/docker.yml)
 
@@ -119,7 +119,7 @@ Probando la API en http://localhost:8000
 Todas las comprobaciones son correctas
 ```
 
-El script solo usa la biblioteca estándar de Python. También se pueden usar los clientes de la Práctica 2 contra el contenedor:
+El script solo usa la biblioteca estándar de Python. También se pueden usar los clientes del proyecto base contra el contenedor:
 
 ```bash
 pip install -r src/consola/requirements.txt
@@ -160,7 +160,7 @@ docker compose down
 | Servicio | Imagen | Puerto | Qué es |
 |---|---|---|---|
 | `api` | `tienda-api:1.0.0` | 8000 | La API FastAPI (el `Dockerfile` de la raíz) |
-| `frontend` | `tienda-frontend:1.0.0` | 8080 | nginx con el panel web de la Práctica 2 |
+| `frontend` | `tienda-frontend:1.0.0` | 8080 | nginx con el panel web del proyecto base |
 
 | Prueba | Resultado esperado |
 |---|---|
@@ -196,7 +196,7 @@ El workflow [`.github/workflows/docker.yml`](.github/workflows/docker.yml) se ej
 | Rama | Uso |
 |---|---|
 | `main` | Rama principal, siempre estable. Solo recibe cambios por Pull Request |
-| `feature/docker` | Contenerización de la API (Práctica 3.2) |
-| `feature/frontend` | Contenedor del panel web y `docker-compose.yml` (extra de la Práctica 3.2) |
+| `feature/docker` | Contenerización de la API |
+| `feature/frontend` | Contenedor del panel web y `docker-compose.yml` (extra) |
 
 Los commits siguen el formato `tipo(ámbito): descripción` (`feat`, `fix`, `docs`, `test`, `build`, `ci`, `chore`).
